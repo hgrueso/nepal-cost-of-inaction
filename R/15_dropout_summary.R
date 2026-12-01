@@ -9,7 +9,7 @@
 #   out by grade 8   ~ poor40 + controls                      (poverty -> out of school by grade 8)
 #   left after gr. 9 ~ married + poor40 + controls            (marriage -> leaving; poverty -> leaving, net of marriage)
 # Controls: age, age squared, rural, caste; province fixed effects in the national model.
-# An arrow is drawn only when p < 0.05. In the table, bold = different from the rest of Nepal (p < 0.05).
+# An arrow is drawn only when p < 0.05. The table shows shares only; bold = different from the rest of Nepal (p < 0.05).
 # =============================================================================
 suppressPackageStartupMessages({ library(tidyverse); library(haven); library(survey) })
 options(width = 220, survey.lonely.psu = "adjust", dplyr.summarise.inform = FALSE)
@@ -102,25 +102,18 @@ cat("saved", length(NET), "pathway diagrams\n")
 # ---- 2. summary table, with a test of each province against the rest of Nepal ---------
 vs_rest <- function(d, ds, yv, p) { d$inprov <- as.integer(d$province == p); ds <- update(ds, inprov = as.integer(province == p))
   tryCatch(summary(svyglm(as.formula(paste(yv, "~ inprov")), design = ds))$coefficients["inprov", 4], error = function(e) NA_real_) }
-pov_vs_rest <- function(d, ds, yv, p) { ds <- update(ds, inprov = as.integer(province == p))
-  tryCatch({ co <- summary(svyglm(as.formula(paste(yv, "~ poor40 + poor40:inprov +", paste(ctrl(d, TRUE), collapse = " + "))), design = ds))$coefficients; co["poor40:inprov", 4] }, error = function(e) NA_real_) }
 gr <- g9 %>% filter(attend_any == 0, has_reason); desr <- mkdes(gr)      # left after reaching grade 9, with a stated reason
 ge <- g %>% filter(attend_any == 1, !is.na(schol)); dese <- mkdes(ge)    # enrolled
-G <- c("How many girls leave school", "Who is exposed", "Poverty: added risk", "What girls say, and support")
+G <- c("Girls leaving school", "Marriage", "Poverty and support")
 cols <- tribble(~key, ~group, ~label,
   "left_B", G[1], "Out of school with\ngrade 8 or below", "left_A", G[1], "Left after\nreaching grade 9",
-  "married", G[2], "Married", "poor", G[2], "In the poorest\n40% of households",
-  "pov_B", G[3], "Before\ngrade 9", "pov_A", G[3], "After\ngrade 9",
-  "reason", G[4], "Left because\nof marriage", "schol", G[4], "Has a\nscholarship")
+  "married", G[2], "Girls who\nare married", "reason", G[2], "Left school because\nof marriage",
+  "poor", G[3], "Girls in the poorest\n40% of households", "schol", G[3], "Enrolled girls with\na scholarship")
 share <- function(key, d, ds, yv) bind_rows(lapply(c(PROV, "Nepal"), function(p) { dd <- if (p == "Nepal") d else d[d$province == p, ]
   tibble(province = p, key = key, val = wm(dd[[yv]], dd$ind_wt), n = nrow(dd), p_vs_rest = if (p == "Nepal") NA_real_ else vs_rest(d, ds, yv, p), clear = TRUE) }))
-povc <- function(key, d, ds, yv, slot) bind_rows(lapply(c(PROV, "Nepal"), function(p) { e <- NET[[p]][[slot]]
-  tibble(province = p, key = key, val = e$est, n = if (p == "Nepal") nrow(d) else sum(d$province == p), p_vs_rest = if (p == "Nepal") NA_real_ else pov_vs_rest(d, ds, yv, p), clear = e$sig) }))
-TB <- bind_rows(share("left_B", g, des, "yB"), share("left_A", g9, des9, "yA"), share("married", g, des, "married"), share("poor", g, des, "poor40"),
-               povc("pov_B", g, des, "yB", "p_b"), povc("pov_A", g9, des9, "yA", "pov_A_full"),
-               share("reason", gr, desr, "says_marriage"), share("schol", ge, dese, "schol")) %>%
-  mutate(differs = !is.na(p_vs_rest) & p_vs_rest < ALPHA,
-         lab = case_when(key %in% c("pov_B", "pov_A") & !clear ~ "no clear link", key %in% c("pov_B", "pov_A") ~ sprintf("%+.0f pts", val), TRUE ~ sprintf("%.0f%%", val)))
+TB <- bind_rows(share("left_B", g, des, "yB"), share("left_A", g9, des9, "yA"), share("married", g, des, "married"), share("reason", gr, desr, "says_marriage"),
+                share("poor", g, des, "poor40"), share("schol", ge, dese, "schol")) %>%
+  mutate(differs = !is.na(p_vs_rest) & p_vs_rest < ALPHA, lab = sprintf("%.0f%%", val))
 cat("\n===== Summary table (* = different from the rest of Nepal, p < 0.05; n = girls behind each cell) =====\n")
 show(TB %>% mutate(cell = paste0(lab, ifelse(differs, "*", ""))) %>% select(province, key, cell) %>% pivot_wider(names_from = key, values_from = cell))
 show(TB %>% select(province, key, n) %>% pivot_wider(names_from = key, values_from = n))
@@ -129,10 +122,10 @@ d <- TB %>% left_join(cols, by = "key") %>% group_by(key) %>%
   mutate(shade = { v <- val[province != "Nepal"]; s <- pmin(pmax((val - min(v)) / (max(v) - min(v)), 0), 1); if (key[1] == "schol") 1 - s else s }) %>% ungroup() %>%
   mutate(shade = ifelse(province == "Nepal", NA, shade), province = factor(province, rev(c(PROV, "Nepal"))), label = factor(label, cols$label), group = factor(group, G))
 p <- ggplot(d, aes(label, province)) + geom_tile(aes(fill = shade), colour = "white", linewidth = 1.5) +
-  geom_text(aes(label = lab, fontface = ifelse(differs, "bold", "plain")), size = 4.3, colour = "#14213D") +
+  geom_text(aes(label = lab, fontface = ifelse(differs, "bold", "plain")), size = 5, colour = "#14213D") +
   facet_grid(. ~ group, scales = "free_x", space = "free_x") + scale_x_discrete(position = "top") +
   scale_fill_gradient(low = "#FBF3EA", high = "#E8875A", na.value = "#E9EEF6", guide = "none") + labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 13) + theme(panel.grid = element_blank(), strip.placement = "outside", strip.text = element_text(face = "bold", size = 12, colour = "#00377C"),
-    axis.text.x = element_text(size = 10.5, colour = "#333333", lineheight = 0.9), axis.text.y = element_text(size = 12, colour = "#14213D"), panel.spacing.x = unit(10, "pt"))
-ggsave(file.path(FIG, "dropout_summary_table.png"), p, width = 13, height = 5.2, dpi = 220, bg = "white")
+  theme_minimal(base_size = 13) + theme(panel.grid = element_blank(), strip.placement = "outside", strip.text = element_text(face = "bold", size = 14, colour = "#00377C"),
+    axis.text.x = element_text(size = 11.5, colour = "#333333", lineheight = 0.9), axis.text.y = element_text(size = 13, colour = "#14213D"), panel.spacing.x = unit(16, "pt"))
+ggsave(file.path(FIG, "dropout_summary_table.png"), p, width = 12, height = 5.2, dpi = 220, bg = "white")
 cat("saved dropout_summary_table\nDone.\n")

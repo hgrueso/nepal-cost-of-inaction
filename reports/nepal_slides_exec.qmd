@@ -701,12 +701,12 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 ![](../outputs/figures/slides/dropout_summary_table.png){fig-align="center" height="70%"}
 
 ```{=latex}
-\takeaway{The same drivers operate everywhere. What differs is how many girls are exposed, and when.}
+\takeaway{Madhesh stands out on every measure. Marriage is also high in Karnali, and poverty in Sudurpashchim.}
 ```
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = statistically different from the rest of Nepal. Poverty: poorest 40\% against other girls of the same age, caste and area. "Left because of marriage": girls who left after reaching grade 9. Scholarship: enrolled girls.
+Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = statistically different from the rest of Nepal. "Left school because of marriage": share of girls who left after reaching grade 9.
 
 ## Why Girls Leave School: **Nepal**
 

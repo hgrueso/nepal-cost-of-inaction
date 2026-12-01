@@ -26,23 +26,23 @@ The `label.size` argument of `geom_label()` is deprecated as of ggplot2 3.5.0.
 saved 8 pathway diagrams
 
 ===== Summary table (* = different from the rest of Nepal, p < 0.05; n = girls behind each cell) =====
- province      left_B left_A married poor pov_B    pov_A         reason schol
- Koshi         21%    29%    35%     37%  +19 pts  +16 pts       38%    15%  
- Madhesh       47%*   40%*   51%*    48%* +31 pts* no clear link 59%*   4%*  
- Bagmati       12%*   14%*   24%*    27%* +16 pts  +14 pts       24%*   11%  
- Gandaki       16%*   22%    38%     28%* +16 pts  +25 pts       57%*   15%  
- Lumbini       24%    26%    38%     44%  +17 pts  +19 pts       33%    10%  
- Karnali       22%    31%    49%*    50%* +16 pts  +9 pts        62%*   18%* 
- Sudurpashchim 19%*   28%    40%     59%* +17 pts  +14 pts       52%*   26%* 
- Nepal         25%    26%    38%     41%  +20 pts  +12 pts       42%    13%  
- province      left_B left_A married poor pov_B pov_A reason schol
- Koshi          498    343    498     498  498   343   159    233 
- Madhesh        706    292    706     706  706   292   148    222 
- Bagmati        740    582    740     740  740   582   203    431 
- Gandaki        349    268    349     349  349   268   113    176 
- Lumbini        616    388    616     616  616   388   181    269 
- Karnali        494    342    494     494  494   342   143    241 
- Sudurpashchim  563    388    563     563  563   388   158    298 
- Nepal         3966   2603   3966    3966 3966  2603  1105   1870 
+ province      left_B left_A married reason poor schol
+ Koshi         21%    29%    35%     38%    37%  15%  
+ Madhesh       47%*   40%*   51%*    59%*   48%* 4%*  
+ Bagmati       12%*   14%*   24%*    24%*   27%* 11%  
+ Gandaki       16%*   22%    38%     57%*   28%* 15%  
+ Lumbini       24%    26%    38%     33%    44%  10%  
+ Karnali       22%    31%    49%*    62%*   50%* 18%* 
+ Sudurpashchim 19%*   28%    40%     52%*   59%* 26%* 
+ Nepal         25%    26%    38%     42%    41%  13%  
+ province      left_B left_A married reason poor schol
+ Koshi          498    343    498     159    498  233 
+ Madhesh        706    292    706     148    706  222 
+ Bagmati        740    582    740     203    740  431 
+ Gandaki        349    268    349     113    349  176 
+ Lumbini        616    388    616     181    616  269 
+ Karnali        494    342    494     143    494  241 
+ Sudurpashchim  563    388    563     158    563  298 
+ Nepal         3966   2603   3966    1105   3966 1870 
 saved dropout_summary_table
 Done.
