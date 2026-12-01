@@ -696,17 +696,13 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 
 # Looking Ahead: Where to Invest (Exploratory) {.section-divider background-color="#00377C"}
 
-## Who Leaves School After Grade 9: Girls and Boys
+## Staying in School After Grade 9: Girls and Boys, by Province
 
-![](../outputs/figures/slides/dropout_by_sex_group.png){fig-align="center" width="100%"}
-
-```{=latex}
-\takeaway{Married girls and boys both leave far more often. Far more girls are married: 38\% against 14\%.}
-```
+![](../outputs/figures/slides/dropout_by_sex_group.png){fig-align="center" height="78%"}
 
 \scriptsize
 
-Youth 15--24 who reached grade 9, NLSS IV 2022/23, exploratory. Share who left school before completing grade 12. Bold = the two groups differ significantly. The shares show who leaves, not why.
+Young people 15--24 who reached grade 9, NLSS IV 2022/23, exploratory. Share still enrolled or with grade 12 completed. Darker = fewer stay. Bold = girls and boys differ significantly. n/a = fewer than 25 in the group.
 
 ## Why Girls Leave School: **Nepal**
 

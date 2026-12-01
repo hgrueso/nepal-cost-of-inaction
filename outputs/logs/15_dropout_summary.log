@@ -46,9 +46,15 @@ saved 8 pathway diagrams
  Nepal         3966   2603   3966    3966 1870 
 saved dropout_summary_table
 
-===== Left school after reaching grade 9, before completing grade 12 (% of each group; n in brackets; * = the two groups differ, p < 0.05) =====
- sex   All        Married    Not married Poorest 40% Other households Rural      Urban       Dalit      Other groups
- Girls 26% (2603) 63% (843)* 9% (1760)*  35% (845)*  22% (1758)*      33% (939)* 23% (1664)* 36% (335)* 24% (2268)* 
- Boys  19% (1898) 67% (236)* 13% (1662)* 36% (491)*  14% (1407)*      29% (615)* 16% (1283)* 25% (231)  18% (1667)  
+===== Stayed in school after reaching grade 9 (still enrolled or grade 12 completed), % of each group; n in brackets; * = girls and boys differ, p < 0.05 =====
+ province      All | Girls All | Boys  Married | Girls Married | Boys Poorest 40% | Girls Poorest 40% | Boys Rural | Girls Rural | Boys
+ Koshi         71% (343)   74% (263)   30% (99)        26% (21)       60% (101)           54% (68)           64% (141)     66% (100)   
+ Madhesh       60% (292)*  78% (225)*  28% (118)       26% (31)       67% (82)            62% (72)           59% (117)     70% (85)    
+ Bagmati       86% (582)   86% (483)   47% (109)       36% (33)       74% (138)           65% (84)           80% (106)     78% (75)    
+ Gandaki       78% (268)   83% (227)   45% (87)        28% (25)       56% (50)            68% (40)           65% (92)      68% (90)    
+ Lumbini       74% (388)*  81% (312)*  39% (136)*      19% (33)*      61% (141)           62% (80)           69% (168)     71% (117)   
+ Karnali       69% (342)*  81% (180)*  36% (147)*      53% (50)*      62% (139)*          76% (65)*          67% (158)     75% (76)    
+ Sudurpashchim 72% (388)*  80% (208)*  40% (147)       49% (43)       67% (194)           75% (82)           63% (157)     73% (72)    
+ Nepal         74% (2603)* 81% (1898)* 37% (843)       33% (236)      65% (845)           64% (491)          67% (939)     71% (615)   
 saved dropout_by_sex_group
 Done.
