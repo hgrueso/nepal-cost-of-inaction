@@ -1,6 +1,7 @@
 # =============================================================================
 # 15_dropout_summary.R
 # Slide figures for the exploratory dropout analysis (follows 13 and 14):
+#   outputs/figures/slides/dropout_by_sex_group.png    who leaves after grade 9: girls and boys, by group
 #   outputs/figures/slides/dropout_summary_table.png   one table, provinces x indicators
 #   outputs/figures/slides/dropout_net_<area>.png      one pathway diagram per area
 # The pathway diagram is a recursive path model estimated one equation at a time
@@ -102,16 +103,14 @@ cat("saved", length(NET), "pathway diagrams\n")
 # ---- 2. summary table, with a test of each province against the rest of Nepal ---------
 vs_rest <- function(d, ds, yv, p) { d$inprov <- as.integer(d$province == p); ds <- update(ds, inprov = as.integer(province == p))
   tryCatch(summary(svyglm(as.formula(paste(yv, "~ inprov")), design = ds))$coefficients["inprov", 4], error = function(e) NA_real_) }
-gr <- g9 %>% filter(attend_any == 0, has_reason); desr <- mkdes(gr)      # left after reaching grade 9, with a stated reason
 ge <- g %>% filter(attend_any == 1, !is.na(schol)); dese <- mkdes(ge)    # enrolled
-G <- c("Girls leaving school", "Marriage", "Poverty and support")
+G <- c("Girls leaving school", "Girls' situation")
 cols <- tribble(~key, ~group, ~label,
   "left_B", G[1], "Out of school with\ngrade 8 or below", "left_A", G[1], "Left after\nreaching grade 9",
-  "married", G[2], "Girls who\nare married", "reason", G[2], "Left school because\nof marriage",
-  "poor", G[3], "Girls in the poorest\n40% of households", "schol", G[3], "Enrolled girls with\na scholarship")
+  "married", G[2], "Married", "poor", G[2], "In the poorest\n40% of households", "schol", G[2], "Has a scholarship\n(enrolled girls)")
 share <- function(key, d, ds, yv) bind_rows(lapply(c(PROV, "Nepal"), function(p) { dd <- if (p == "Nepal") d else d[d$province == p, ]
   tibble(province = p, key = key, val = wm(dd[[yv]], dd$ind_wt), n = nrow(dd), p_vs_rest = if (p == "Nepal") NA_real_ else vs_rest(d, ds, yv, p), clear = TRUE) }))
-TB <- bind_rows(share("left_B", g, des, "yB"), share("left_A", g9, des9, "yA"), share("married", g, des, "married"), share("reason", gr, desr, "says_marriage"),
+TB <- bind_rows(share("left_B", g, des, "yB"), share("left_A", g9, des9, "yA"), share("married", g, des, "married"),
                 share("poor", g, des, "poor40"), share("schol", ge, dese, "schol")) %>%
   mutate(differs = !is.na(p_vs_rest) & p_vs_rest < ALPHA, lab = sprintf("%.0f%%", val))
 cat("\n===== Summary table (* = different from the rest of Nepal, p < 0.05; n = girls behind each cell) =====\n")
@@ -127,5 +126,37 @@ p <- ggplot(d, aes(label, province)) + geom_tile(aes(fill = shade), colour = "wh
   scale_fill_gradient(low = "#FBF3EA", high = "#E8875A", na.value = "#E9EEF6", guide = "none") + labs(x = NULL, y = NULL) +
   theme_minimal(base_size = 13) + theme(panel.grid = element_blank(), strip.placement = "outside", strip.text = element_text(face = "bold", size = 14, colour = "#00377C"),
     axis.text.x = element_text(size = 11.5, colour = "#333333", lineheight = 0.9), axis.text.y = element_text(size = 13, colour = "#14213D"), panel.spacing.x = unit(16, "pt"))
-ggsave(file.path(FIG, "dropout_summary_table.png"), p, width = 12, height = 5.2, dpi = 220, bg = "white")
-cat("saved dropout_summary_table\nDone.\n")
+ggsave(file.path(FIG, "dropout_summary_table.png"), p, width = 11, height = 5.2, dpi = 220, bg = "white")
+cat("saved dropout_summary_table\n")
+
+# ---- 3. who leaves school after reaching grade 9: girls and boys, by group --------------
+yy <- df_b %>%
+  filter(!is.na(female), !is.na(ind_wt), !is.na(province_lbl), !is.na(attend_any), completed_secondary == 1) %>%
+  mutate(sex = ifelse(female == 1, "Girls", "Boys"), married = as.integer(currently_married == 1), poor40 = as.integer(quintile_n <= 2),
+         dalit = as.integer(as.character(caste_broad) == "Dalit"),
+         left = as.integer(attend_any == 0 & as.character(edu_cat) == "Secondary")) %>%
+  filter(!is.na(married), !is.na(poor40), !is.na(rural), !is.na(caste_broad))
+GRP <- tribble(~var, ~group, ~yes, ~no,
+  "married", "Marriage", "Married", "Not\nmarried", "poor40", "Household wealth", "Poorest\n40%", "Other\nhouseholds",
+  "rural", "Where they live", "Rural", "Urban", "dalit", "Caste", "Dalit", "Other\ngroups")
+SX <- bind_rows(lapply(c("Girls", "Boys"), function(sx) { d <- yy[yy$sex == sx, ]; ds <- mkdes(d)
+  bind_rows(tibble(sex = sx, group = " ", level = "All", pct = wm(d$left, d$ind_wt), n = nrow(d), p_diff = NA_real_),
+    bind_rows(lapply(seq_len(nrow(GRP)), function(i) { v <- GRP$var[i]
+      pd <- tryCatch(summary(svyglm(as.formula(paste("left ~", v)), design = ds))$coefficients[v, 4], error = function(e) NA_real_)
+      tibble(sex = sx, group = GRP$group[i], level = c(GRP$yes[i], GRP$no[i]), pct = c(wm(d$left[d[[v]] == 1], d$ind_wt[d[[v]] == 1]), wm(d$left[d[[v]] == 0], d$ind_wt[d[[v]] == 0])),
+             n = c(sum(d[[v]] == 1), sum(d[[v]] == 0)), p_diff = pd) }))) }))
+cat("\n===== Left school after reaching grade 9, before completing grade 12 (% of each group; n in brackets; * = the two groups differ, p < 0.05) =====\n")
+show(SX %>% mutate(level = gsub("\n", " ", level), cell = sprintf("%.0f%% (%d)%s", pct, n, ifelse(!is.na(p_diff) & p_diff < ALPHA, "*", ""))) %>% select(sex, level, cell) %>% pivot_wider(names_from = level, values_from = cell))
+write_csv(SX, file.path(TAB, "dropout_by_sex_group.csv"))
+LV <- c("All", as.vector(rbind(GRP$yes, GRP$no)))
+dsx <- SX %>% mutate(level = factor(level, LV), group = factor(group, c(" ", GRP$group)), sex = factor(sex, c("Boys", "Girls")),
+                     differs = !is.na(p_diff) & p_diff < ALPHA, lab = ifelse(n < 25, "n/a", sprintf("%.0f%%", pct)), shade = ifelse(n < 25, NA, pmin(pct, 80) / 80))
+p <- ggplot(dsx, aes(level, sex)) + geom_tile(aes(fill = shade), colour = "white", linewidth = 2) +
+  geom_text(aes(label = lab, fontface = ifelse(differs, "bold", "plain")), size = 7, colour = "#14213D") +
+  facet_grid(. ~ group, scales = "free_x", space = "free_x") + scale_x_discrete(position = "top") +
+  scale_fill_gradient(low = "#FBF3EA", high = "#E8875A", na.value = "#E9EEF6", guide = "none") + labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 14) + theme(panel.grid = element_blank(), strip.placement = "outside", strip.text = element_text(face = "bold", size = 15, colour = "#00377C"),
+    axis.text.x = element_text(size = 12.5, colour = "#333333", lineheight = 0.9), axis.text.y = element_text(size = 16, face = "bold", colour = "#14213D"), panel.spacing.x = unit(16, "pt"))
+ggsave(file.path(FIG, "dropout_by_sex_group.png"), p, width = 12, height = 3.7, dpi = 220, bg = "white")
+cat("saved dropout_by_sex_group\n")
+cat("Done.\n")

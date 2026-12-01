@@ -26,23 +26,29 @@ The `label.size` argument of `geom_label()` is deprecated as of ggplot2 3.5.0.
 saved 8 pathway diagrams
 
 ===== Summary table (* = different from the rest of Nepal, p < 0.05; n = girls behind each cell) =====
- province      left_B left_A married reason poor schol
- Koshi         21%    29%    35%     38%    37%  15%  
- Madhesh       47%*   40%*   51%*    59%*   48%* 4%*  
- Bagmati       12%*   14%*   24%*    24%*   27%* 11%  
- Gandaki       16%*   22%    38%     57%*   28%* 15%  
- Lumbini       24%    26%    38%     33%    44%  10%  
- Karnali       22%    31%    49%*    62%*   50%* 18%* 
- Sudurpashchim 19%*   28%    40%     52%*   59%* 26%* 
- Nepal         25%    26%    38%     42%    41%  13%  
- province      left_B left_A married reason poor schol
- Koshi          498    343    498     159    498  233 
- Madhesh        706    292    706     148    706  222 
- Bagmati        740    582    740     203    740  431 
- Gandaki        349    268    349     113    349  176 
- Lumbini        616    388    616     181    616  269 
- Karnali        494    342    494     143    494  241 
- Sudurpashchim  563    388    563     158    563  298 
- Nepal         3966   2603   3966    1105   3966 1870 
+ province      left_B left_A married poor schol
+ Koshi         21%    29%    35%     37%  15%  
+ Madhesh       47%*   40%*   51%*    48%* 4%*  
+ Bagmati       12%*   14%*   24%*    27%* 11%  
+ Gandaki       16%*   22%    38%     28%* 15%  
+ Lumbini       24%    26%    38%     44%  10%  
+ Karnali       22%    31%    49%*    50%* 18%* 
+ Sudurpashchim 19%*   28%    40%     59%* 26%* 
+ Nepal         25%    26%    38%     41%  13%  
+ province      left_B left_A married poor schol
+ Koshi          498    343    498     498  233 
+ Madhesh        706    292    706     706  222 
+ Bagmati        740    582    740     740  431 
+ Gandaki        349    268    349     349  176 
+ Lumbini        616    388    616     616  269 
+ Karnali        494    342    494     494  241 
+ Sudurpashchim  563    388    563     563  298 
+ Nepal         3966   2603   3966    3966 1870 
 saved dropout_summary_table
+
+===== Left school after reaching grade 9, before completing grade 12 (% of each group; n in brackets; * = the two groups differ, p < 0.05) =====
+ sex   All        Married    Not married Poorest 40% Other households Rural      Urban       Dalit      Other groups
+ Girls 26% (2603) 63% (843)* 9% (1760)*  35% (845)*  22% (1758)*      33% (939)* 23% (1664)* 36% (335)* 24% (2268)* 
+ Boys  19% (1898) 67% (236)* 13% (1662)* 36% (491)*  14% (1407)*      29% (615)* 16% (1283)* 25% (231)  18% (1667)  
+saved dropout_by_sex_group
 Done.

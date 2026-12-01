@@ -103,7 +103,7 @@ nums <- if (!is.null(res)) list(
 | | |
 |---|---|
 | **The gap opens after school** | Enrolment at 15–18: girls 77%, boys 76%. NEET at 19–24: **women 61%, men 35%** |
-| **Marriage is the turning point** | Married girls: **−63 pp** enrolment, **+57 pp** NEET; main reason for leaving school (37%) |
+| **Marriage is the turning point** | Married girls: **−63 pp** enrolment, **+57 pp** NEET; the reason girls give most often for leaving school (37%) |
 | **Schooling pays, more for women** | Grade 9+: **−15 pp** NEET. Each year of schooling: **+14.3%** earnings for women, +9.3% for men |
 | **Inaction is costly** | **NPR 10.8 bn (USD 81 m)** lost by 1.0 million girls who stopped at grade 8 or below; +NPR 1 bn per new cohort |
 
@@ -243,7 +243,7 @@ The 44.0% NEET figure reflects girls who are *neither* in school *nor* employed 
 
 NLSS IV records current marital status, not age at first marriage.
 
-## Why Girls Left School
+## The Reasons Girls Give for Leaving School
 
 ```{r}
 #| label: reasons
@@ -262,14 +262,14 @@ knitr::kable(tab, align = "lrrr", format = "simple")
 ::: {.content-visible when-format="beamer"}
 
 ```{=latex}
-\takeaway{Marriage is the main reason overall (37\%) and at 19--24 (41\%); at 15--18, poor academic progress leads.}
+\takeaway{Marriage is the reason given most often (37\%), and at 19--24 (41\%). At 15--18, poor academic progress leads.}
 ```
 
 :::
 
 ::: {.content-visible unless-format="beamer"}
 
-**Marriage is the main reason overall (37%) and at 19–24 (41%); at 15–18, poor academic progress leads.**
+**Marriage is the reason given most often (37%), and at 19–24 (41%). At 15–18, poor academic progress leads.**
 
 :::
 
@@ -679,7 +679,7 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 
 1. **Nepal has closed the gender gap in school.** At 15–18, girls and boys are enrolled equally.
 2. **The gap opens after school.** At 19–24, 61% of young women are NEET, against 35% of young men.
-3. **Marriage is the turning point.** The main reason girls leave school; 82% of married girls are NEET.
+3. **Marriage is the turning point.** The reason girls give most often for leaving school; 82% of married girls are NEET.
 4. **Secondary schooling pays, more for women.** Earnings ×2.5 with secondary, ×7.6 with higher secondary.
 5. **Inaction costs NPR 10.8 billion,** and about NPR 1 billion more with every new cohort.
 
@@ -696,17 +696,17 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 
 # Looking Ahead: Where to Invest (Exploratory) {.section-divider background-color="#00377C"}
 
-## Where and Why Girls Leave School, by Province
+## Who Leaves School After Grade 9: Girls and Boys
 
-![](../outputs/figures/slides/dropout_summary_table.png){fig-align="center" height="70%"}
+![](../outputs/figures/slides/dropout_by_sex_group.png){fig-align="center" width="100%"}
 
 ```{=latex}
-\takeaway{Madhesh stands out on every measure. Marriage is also high in Karnali, and poverty in Sudurpashchim.}
+\takeaway{Married girls and boys both leave far more often. Far more girls are married: 38\% against 14\%.}
 ```
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = statistically different from the rest of Nepal. "Left school because of marriage": share of girls who left after reaching grade 9.
+Youth 15--24 who reached grade 9, NLSS IV 2022/23, exploratory. Share who left school before completing grade 12. Bold = the two groups differ significantly. The shares show who leaves, not why.
 
 ## Why Girls Leave School: **Nepal**
 
@@ -714,7 +714,7 @@ Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = sta
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows show associations, not proof of cause: how many points more common the outcome is in that group, compared with similar girls. They do not add up. No arrow = no clear link.
 
 ## Why Girls Leave School: **Madhesh**
 
@@ -722,7 +722,7 @@ Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to t
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows show associations, not proof of cause: how many points more common the outcome is in that group, compared with similar girls. They do not add up. No arrow = no clear link.
 
 ## Why Girls Leave School: **Gandaki**
 
@@ -730,7 +730,7 @@ Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to t
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows show associations, not proof of cause: how many points more common the outcome is in that group, compared with similar girls. They do not add up. No arrow = no clear link.
 
 ## Why Girls Leave School: **Bagmati**
 
@@ -738,7 +738,7 @@ Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to t
 
 \scriptsize
 
-Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows show associations, not proof of cause: how many points more common the outcome is in that group, compared with similar girls. They do not add up. No arrow = no clear link.
 
 ## Thank You
 
@@ -941,7 +941,15 @@ $$
 
 - Poor = poorest 40% of households; $X$ = age, caste, rural (province fixed effects in the national model). Each arrow is one $\beta$, drawn when $p < 0.05$.
 - **Not a jointly estimated system.** The equations are not solved simultaneously and no instruments are used, so the arrows are associations, not causal effects. Marriage and leaving school can run both ways.
-- **Cross-checks.** Causal forests for poverty and marriage give similar sizes; the links do not differ significantly across provinces or between urban and rural areas; 64% of married girls who left after grade 9 name marriage as the reason.
+- **Cross-checks.** Causal forests for poverty and marriage give similar sizes; the links do not differ significantly across provinces or between urban and rural areas; 64% of married girls who left after grade 9 give marriage as the reason; for the rest, marriage may have followed leaving school. Household wealth is measured where a girl lives now, which for married girls is the marital household.
+
+## Appendix: Leaving School, Marriage and Poverty by Province
+
+![](../outputs/figures/slides/dropout_summary_table.png){fig-align="center" height="76%"}
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = statistically different from the rest of Nepal.
 
 ## Appendix: Why Girls Leave School in the Other Provinces
 
@@ -977,7 +985,7 @@ $$
 
 ![](../outputs/figures/dropout2_wealth_gradient.png){fig-align="center" height="78%"}
 
-## Appendix: Why Girls Left School, by Province
+## Appendix: The Reasons Girls Give for Leaving School, by Province
 
 ![](../outputs/figures/dropout_reasons_by_province.png){fig-align="center" height="78%"}
 
