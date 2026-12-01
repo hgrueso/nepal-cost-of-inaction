@@ -696,14 +696,6 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 
 # Looking Ahead: Where to Invest (Exploratory) {.section-divider background-color="#00377C"}
 
-## Staying in School After Grade 9: Girls and Boys, by Province
-
-![](../outputs/figures/slides/dropout_by_sex_group.png){fig-align="center" height="78%"}
-
-\scriptsize
-
-Young people 15--24 who reached grade 9, NLSS IV 2022/23, exploratory. Share still enrolled or with grade 12 completed. Darker = fewer stay. Bold = girls and boys differ significantly. n/a = fewer than 25 in the group.
-
 ## Why Girls Leave School: **Nepal**
 
 ![](../outputs/figures/slides/dropout_net_Nepal.png){fig-align="center" width="92%"}
