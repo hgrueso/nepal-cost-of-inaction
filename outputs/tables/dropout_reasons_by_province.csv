@@ -1,0 +1,129 @@
+province,reason,pct,n,group
+Bagmati,Help at home,15.35780997779047,203,Left after reaching grade 9
+Bagmati,Marriage,23.575775235906864,203,Left after reaching grade 9
+Bagmati,Other,20.20800668909069,203,Left after reaching grade 9
+Bagmati,Parents did not want,1.3953319348736444,203,Left after reaching grade 9
+Bagmati,Poor academic progress,10.967546802137294,203,Left after reaching grade 9
+Bagmati,School too far or not available,1.7560021819885807,203,Left after reaching grade 9
+Bagmati,Started working,18.42463881674466,203,Left after reaching grade 9
+Bagmati,Too expensive,8.314888361467792,203,Left after reaching grade 9
+Gandaki,Help at home,10.254234010571993,113,Left after reaching grade 9
+Gandaki,Marriage,56.789640989857105,113,Left after reaching grade 9
+Gandaki,Other,14.690478418047942,113,Left after reaching grade 9
+Gandaki,Parents did not want,1.8442329532410073,113,Left after reaching grade 9
+Gandaki,Poor academic progress,8.004607873066147,113,Left after reaching grade 9
+Gandaki,School too far or not available,3.347339798297136,113,Left after reaching grade 9
+Gandaki,Started working,3.9118511531493407,113,Left after reaching grade 9
+Gandaki,Too expensive,1.1576148037693297,113,Left after reaching grade 9
+Karnali,Help at home,15.802256919345298,143,Left after reaching grade 9
+Karnali,Marriage,62.447108687485255,143,Left after reaching grade 9
+Karnali,Other,2.552390521285084,143,Left after reaching grade 9
+Karnali,Parents did not want,0.9141264185880673,143,Left after reaching grade 9
+Karnali,Poor academic progress,11.150457871644981,143,Left after reaching grade 9
+Karnali,School too far or not available,2.8955689472071966,143,Left after reaching grade 9
+Karnali,Started working,2.242169481848876,143,Left after reaching grade 9
+Karnali,Too expensive,1.9959211525952447,143,Left after reaching grade 9
+Koshi,Help at home,10.54548129387925,159,Left after reaching grade 9
+Koshi,Marriage,38.23360451845464,159,Left after reaching grade 9
+Koshi,Other,15.018563225097283,159,Left after reaching grade 9
+Koshi,Parents did not want,0.7728316124545623,159,Left after reaching grade 9
+Koshi,Poor academic progress,18.596696114186376,159,Left after reaching grade 9
+Koshi,School too far or not available,3.5447018113239377,159,Left after reaching grade 9
+Koshi,Started working,4.214024760805253,159,Left after reaching grade 9
+Koshi,Too expensive,9.0740966637987,159,Left after reaching grade 9
+Lumbini,Help at home,21.4235835684414,181,Left after reaching grade 9
+Lumbini,Marriage,32.90210573050692,181,Left after reaching grade 9
+Lumbini,Other,8.26486094253278,181,Left after reaching grade 9
+Lumbini,Parents did not want,4.161142201585382,181,Left after reaching grade 9
+Lumbini,Poor academic progress,22.000776010195334,181,Left after reaching grade 9
+Lumbini,School too far or not available,2.1672837657099775,181,Left after reaching grade 9
+Lumbini,Started working,3.4826316441340834,181,Left after reaching grade 9
+Lumbini,Too expensive,5.597616136894124,181,Left after reaching grade 9
+Madhesh,Help at home,14.825593629085494,148,Left after reaching grade 9
+Madhesh,Marriage,59.113873399672954,148,Left after reaching grade 9
+Madhesh,Other,5.7548685537881346,148,Left after reaching grade 9
+Madhesh,Parents did not want,5.904595971502622,148,Left after reaching grade 9
+Madhesh,Poor academic progress,5.411424890779987,148,Left after reaching grade 9
+Madhesh,School too far or not available,2.5743104695670667,148,Left after reaching grade 9
+Madhesh,Started working,1.0679295132448865,148,Left after reaching grade 9
+Madhesh,Too expensive,5.3474035723588536,148,Left after reaching grade 9
+Nepal,Help at home,15.286046365381404,1105,Left after reaching grade 9
+Nepal,Marriage,41.88554292743538,1105,Left after reaching grade 9
+Nepal,Other,11.320668370808294,1105,Left after reaching grade 9
+Nepal,Parents did not want,2.834705774657718,1105,Left after reaching grade 9
+Nepal,Poor academic progress,13.233834486098031,1105,Left after reaching grade 9
+Nepal,School too far or not available,2.701383173697833,1105,Left after reaching grade 9
+Nepal,Started working,6.1229734749703875,1105,Left after reaching grade 9
+Nepal,Too expensive,6.614845426950955,1105,Left after reaching grade 9
+Sudurpashchim,Help at home,14.20170884623107,158,Left after reaching grade 9
+Sudurpashchim,Marriage,52.49463938645971,158,Left after reaching grade 9
+Sudurpashchim,Other,4.667506858462779,158,Left after reaching grade 9
+Sudurpashchim,Parents did not want,2.9196650410315357,158,Left after reaching grade 9
+Sudurpashchim,Poor academic progress,10.455664174806278,158,Left after reaching grade 9
+Sudurpashchim,School too far or not available,4.248046314824696,158,Left after reaching grade 9
+Sudurpashchim,Started working,0.5229569608744472,158,Left after reaching grade 9
+Sudurpashchim,Too expensive,10.489812417309487,158,Left after reaching grade 9
+Bagmati,Help at home,18.972994010966325,296,All girls 15-24 who left school
+Bagmati,Marriage,24.451588788535055,296,All girls 15-24 who left school
+Bagmati,Other,17.03677947698216,296,All girls 15-24 who left school
+Bagmati,Parents did not want,1.8599020859338327,296,All girls 15-24 who left school
+Bagmati,Poor academic progress,13.40142813690278,296,All girls 15-24 who left school
+Bagmati,School too far or not available,2.6210046908020574,296,All girls 15-24 who left school
+Bagmati,Started working,15.137703504497846,296,All girls 15-24 who left school
+Bagmati,Too expensive,6.518599305379939,296,All girls 15-24 who left school
+Gandaki,Help at home,16.366998952394365,170,All girls 15-24 who left school
+Gandaki,Marriage,51.93414275923928,170,All girls 15-24 who left school
+Gandaki,Other,11.65008131031758,170,All girls 15-24 who left school
+Gandaki,Parents did not want,1.6832542786208204,170,All girls 15-24 who left school
+Gandaki,Poor academic progress,12.744922199296193,170,All girls 15-24 who left school
+Gandaki,School too far or not available,2.2352968919071183,170,All girls 15-24 who left school
+Gandaki,Started working,2.61226802510051,170,All girls 15-24 who left school
+Gandaki,Too expensive,0.7730355831241351,170,All girls 15-24 who left school
+Karnali,Help at home,17.547838986155686,239,All girls 15-24 who left school
+Karnali,Marriage,57.941087036062065,239,All girls 15-24 who left school
+Karnali,Other,3.110276725180642,239,All girls 15-24 who left school
+Karnali,Parents did not want,1.5844965765173171,239,All girls 15-24 who left school
+Karnali,Poor academic progress,13.54800044636287,239,All girls 15-24 who left school
+Karnali,School too far or not available,2.5917257141576013,239,All girls 15-24 who left school
+Karnali,Started working,1.7796869252270755,239,All girls 15-24 who left school
+Karnali,Too expensive,1.8968875903367466,239,All girls 15-24 who left school
+Koshi,Help at home,14.648123907865436,239,All girls 15-24 who left school
+Koshi,Marriage,37.46321443349581,239,All girls 15-24 who left school
+Koshi,Other,12.918125515024396,239,All girls 15-24 who left school
+Koshi,Parents did not want,2.374741185333047,239,All girls 15-24 who left school
+Koshi,Poor academic progress,19.87608680979923,239,All girls 15-24 who left school
+Koshi,School too far or not available,3.09199154285685,239,All girls 15-24 who left school
+Koshi,Started working,2.7594084779448225,239,All girls 15-24 who left school
+Koshi,Too expensive,6.868308127680411,239,All girls 15-24 who left school
+Lumbini,Help at home,23.063356380419343,334,All girls 15-24 who left school
+Lumbini,Marriage,30.726558324902157,334,All girls 15-24 who left school
+Lumbini,Other,6.258755158730547,334,All girls 15-24 who left school
+Lumbini,Parents did not want,8.7313296418214,334,All girls 15-24 who left school
+Lumbini,Poor academic progress,23.580119169092583,334,All girls 15-24 who left school
+Lumbini,School too far or not available,1.2755829902304212,334,All girls 15-24 who left school
+Lumbini,Started working,2.049748056429688,334,All girls 15-24 who left school
+Lumbini,Too expensive,4.314550278373857,334,All girls 15-24 who left school
+Madhesh,Help at home,21.028553585111347,346,All girls 15-24 who left school
+Madhesh,Marriage,36.6851283800718,346,All girls 15-24 who left school
+Madhesh,Other,7.271099474481222,346,All girls 15-24 who left school
+Madhesh,Parents did not want,4.691805046738704,346,All girls 15-24 who left school
+Madhesh,Poor academic progress,21.03383030780339,346,All girls 15-24 who left school
+Madhesh,School too far or not available,3.2570029024225007,346,All girls 15-24 who left school
+Madhesh,Started working,0.45053745015886837,346,All girls 15-24 who left school
+Madhesh,Too expensive,5.582042853212163,346,All girls 15-24 who left school
+Nepal,Help at home,19.18278555740218,1874,All girls 15-24 who left school
+Nepal,Marriage,36.786875814768855,1874,All girls 15-24 who left school
+Nepal,Other,9.362366437730268,1874,All girls 15-24 who left school
+Nepal,Parents did not want,4.180856200299385,1874,All girls 15-24 who left school
+Nepal,Poor academic progress,18.38042107689285,1874,All girls 15-24 who left school
+Nepal,School too far or not available,2.6506574059340142,1874,All girls 15-24 who left school
+Nepal,Started working,3.9527976506562177,1874,All girls 15-24 who left school
+Nepal,Too expensive,5.503239856316231,1874,All girls 15-24 who left school
+Sudurpashchim,Help at home,15.75871464464008,250,All girls 15-24 who left school
+Sudurpashchim,Marriage,49.48087885597413,250,All girls 15-24 who left school
+Sudurpashchim,Other,3.8427427732530774,250,All girls 15-24 who left school
+Sudurpashchim,Parents did not want,3.2236289445664745,250,All girls 15-24 who left school
+Sudurpashchim,Poor academic progress,13.524618451287912,250,All girls 15-24 who left school
+Sudurpashchim,School too far or not available,3.8903763922449315,250,All girls 15-24 who left school
+Sudurpashchim,Started working,0.3356747311190502,250,All girls 15-24 who left school
+Sudurpashchim,Too expensive,9.94336520691434,250,All girls 15-24 who left school

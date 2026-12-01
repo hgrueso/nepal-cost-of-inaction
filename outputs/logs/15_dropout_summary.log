@@ -1,0 +1,48 @@
+
+===== Pathway diagrams: boxes (% of girls) =====
+ where         poor40 married out_by_grade8 left_after_grade9
+ Nepal         41     38      25            26               
+ Koshi         37     35      21            29               
+ Madhesh       48     51      47            40               
+ Bagmati       27     24      12            14               
+ Gandaki       28     38      16            22               
+ Lumbini       44     38      24            26               
+ Karnali       50     49      22            31               
+ Sudurpashchim 59     40      19            28               
+
+===== Pathway diagrams: arrows, percentage points (standard error); [ ] = not drawn, p >= 0.05 =====
+ where         Poor -> out of school by grade 8 Poor -> married Married -> left after grade 9 Poor -> left after grade 9 (net of marriage)
+ Nepal         +20 (2.3)                        +9 (1.7)        +46 (2.7)                     +9 (3.4)                                    
+ Koshi         +19 (4.6)                        [+6 (3.7)]      +50 (7.0)                     +14 (5.1)                                   
+ Madhesh       +31 (5.8)                        [+5 (3.8)]      +57 (7.9)                     [-1 (11.9)]                                 
+ Bagmati       +16 (3.9)                        +14 (4.1)       +42 (6.5)                     +11 (3.0)                                   
+ Gandaki       +16 (5.3)                        +23 (5.7)       +38 (7.2)                     +16 (7.2)                                   
+ Lumbini       +17 (4.3)                        +8 (3.2)        +44 (6.4)                     +17 (4.7)                                   
+ Karnali       +16 (3.5)                        [+7 (3.6)]      +47 (7.4)                     [+8 (4.1)]                                  
+ Sudurpashchim +17 (3.0)                        +17 (4.2)       +40 (7.1)                     [+8 (4.3)]                                  
+Warning message:
+The `label.size` argument of `geom_label()` is deprecated as of ggplot2 3.5.0.
+ℹ Please use the `linewidth` argument instead. 
+saved 8 pathway diagrams
+
+===== Summary table (* = different from the rest of Nepal, p < 0.05; n = girls behind each cell) =====
+ province      left_B left_A married poor pov_B    pov_A         reason schol
+ Koshi         21%    29%    35%     37%  +19 pts  +16 pts       38%    15%  
+ Madhesh       47%*   40%*   51%*    48%* +31 pts* no clear link 59%*   4%*  
+ Bagmati       12%*   14%*   24%*    27%* +16 pts  +14 pts       24%*   11%  
+ Gandaki       16%*   22%    38%     28%* +16 pts  +25 pts       57%*   15%  
+ Lumbini       24%    26%    38%     44%  +17 pts  +19 pts       33%    10%  
+ Karnali       22%    31%    49%*    50%* +16 pts  +9 pts        62%*   18%* 
+ Sudurpashchim 19%*   28%    40%     59%* +17 pts  +14 pts       52%*   26%* 
+ Nepal         25%    26%    38%     41%  +20 pts  +12 pts       42%    13%  
+ province      left_B left_A married poor pov_B pov_A reason schol
+ Koshi          498    343    498     498  498   343   159    233 
+ Madhesh        706    292    706     706  706   292   148    222 
+ Bagmati        740    582    740     740  740   582   203    431 
+ Gandaki        349    268    349     349  349   268   113    176 
+ Lumbini        616    388    616     616  616   388   181    269 
+ Karnali        494    342    494     494  494   342   143    241 
+ Sudurpashchim  563    388    563     563  563   388   158    298 
+ Nepal         3966   2603   3966    3966 3966  2603  1105   1870 
+saved dropout_summary_table
+Done.

@@ -1,0 +1,4 @@
+outcome,driver,F,p_value
+A,Married,0.68,0.665
+A,Poorest 40%,0.7,0.648
+A,Rural,0.73,0.625

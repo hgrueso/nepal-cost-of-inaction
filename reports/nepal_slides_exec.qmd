@@ -694,6 +694,52 @@ A stock for the ten cohorts aged 15–24 today, not a yearly flow; each new coho
 | **3. Marriage prevention and re-entry** | Act before the ages when marriage rises; enforce the legal age of 20; flexible re-entry for married girls |
 | **4. Equity** | Dalit, minority and disabled girls; Madhesh and Lumbini first |
 
+# Looking Ahead: Where to Invest (Exploratory) {.section-divider background-color="#00377C"}
+
+## Where and Why Girls Leave School, by Province
+
+![](../outputs/figures/slides/dropout_summary_table.png){fig-align="center" height="70%"}
+
+```{=latex}
+\takeaway{The same drivers operate everywhere. What differs is how many girls are exposed, and when.}
+```
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Darker = greater concern. Bold = statistically different from the rest of Nepal. Poverty: poorest 40\% against other girls of the same age, caste and area. "Left because of marriage": girls who left after reaching grade 9. Scholarship: enrolled girls.
+
+## Why Girls Leave School: **Nepal**
+
+![](../outputs/figures/slides/dropout_net_Nepal.png){fig-align="center" width="92%"}
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+
+## Why Girls Leave School: **Madhesh**
+
+![](../outputs/figures/slides/dropout_net_Madhesh.png){fig-align="center" width="92%"}
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+
+## Why Girls Leave School: **Gandaki**
+
+![](../outputs/figures/slides/dropout_net_Gandaki.png){fig-align="center" width="92%"}
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+
+## Why Girls Leave School: **Bagmati**
+
+![](../outputs/figures/slides/dropout_net_Bagmati.png){fig-align="center" width="92%"}
+
+\scriptsize
+
+Girls 15--24, NLSS IV 2022/23, exploratory. Arrows: percentage points added to the risk, compared with similar girls. Each arrow is a separate comparison, so they do not add up. No arrow = no clear link.
+
 ## Thank You
 
 ::: {.content-visible when-format="beamer"}
@@ -876,3 +922,93 @@ if (file.exists("outputs/tables/boys_reg_full.csv")) {
 | **Below poverty line** | Official NSO poverty status | poverty file |
 | **Disability** | Washington Group 6+ functional difficulty | q08_16–q08_21 |
 | **Monthly wage** | Annual wage earnings / 12, all wage earners (salaried, daily, contract), NPR | S10 |
+
+## Appendix: How the Exploratory Analysis Was Done
+
+\small
+
+- **Question.** What is associated with girls leaving school, and does it differ by province?
+- **Sample.** Girls 15--24 in NLSS IV (n = 3,966); for leaving after grade 9, those who reached grade 9 (n = 2,603).
+- **Pathway diagrams.** A recursive path model, estimated one equation at a time with survey-weighted linear probability models:
+
+$$
+\begin{aligned}
+\text{Married}_i &= \alpha_1 + \beta_1\,\text{Poor}_i + X_i'\gamma_1 + \varepsilon_{1i} \\
+\text{OutByGrade8}_i &= \alpha_2 + \beta_2\,\text{Poor}_i + X_i'\gamma_2 + \varepsilon_{2i} \\
+\text{LeftAfterGrade9}_i &= \alpha_3 + \beta_3\,\text{Married}_i + \beta_4\,\text{Poor}_i + X_i'\gamma_3 + \varepsilon_{3i}
+\end{aligned}
+$$
+
+- Poor = poorest 40% of households; $X$ = age, caste, rural (province fixed effects in the national model). Each arrow is one $\beta$, drawn when $p < 0.05$.
+- **Not a jointly estimated system.** The equations are not solved simultaneously and no instruments are used, so the arrows are associations, not causal effects. Marriage and leaving school can run both ways.
+- **Cross-checks.** Causal forests for poverty and marriage give similar sizes; the links do not differ significantly across provinces or between urban and rural areas; 64% of married girls who left after grade 9 name marriage as the reason.
+
+## Appendix: Why Girls Leave School in the Other Provinces
+
+```{=latex}
+\begin{center}
+\scriptsize
+\begin{tabular}{cc}
+\textbf{Koshi} & \textbf{Lumbini}\\
+\includegraphics[width=0.47\linewidth]{../outputs/figures/slides/dropout_net_Koshi.png} & \includegraphics[width=0.47\linewidth]{../outputs/figures/slides/dropout_net_Lumbini.png}\\[0.4em]
+\textbf{Karnali} & \textbf{Sudurpashchim}\\
+\includegraphics[width=0.47\linewidth]{../outputs/figures/slides/dropout_net_Karnali.png} & \includegraphics[width=0.47\linewidth]{../outputs/figures/slides/dropout_net_Sudurpashchim.png}
+\end{tabular}
+\end{center}
+```
+
+## Appendix: Drivers by Province, After Reaching Grade 9
+
+![](../outputs/figures/dropout_drivers_A_coef.png){fig-align="center" height="78%"}
+
+## Appendix: Drivers by Province, Out of School by Grade 8
+
+![](../outputs/figures/dropout_drivers_B_coef.png){fig-align="center" height="78%"}
+
+## Appendix: Urban and Rural Girls
+
+![](../outputs/figures/dropout2_urban_rural.png){fig-align="center" height="78%"}
+
+## Appendix: Poverty With and Without Holding Marriage Constant
+
+![](../outputs/figures/dropout2_poverty_full_vs_net.png){fig-align="center" height="78%"}
+
+## Appendix: Wealth Gradient in Leaving School
+
+![](../outputs/figures/dropout2_wealth_gradient.png){fig-align="center" height="78%"}
+
+## Appendix: Why Girls Left School, by Province
+
+![](../outputs/figures/dropout_reasons_by_province.png){fig-align="center" height="78%"}
+
+## Appendix: The Grade at Which Girls Leave
+
+![](../outputs/figures/dropout2_grade_at_leaving.png){fig-align="center" height="78%"}
+
+## Appendix: Scholarship Coverage
+
+![](../outputs/figures/dropout2_scholarships.png){fig-align="center" height="78%"}
+
+## Appendix: Girls and Boys, Same Model
+
+\footnotesize
+
+```{r}
+#| label: girls-boys
+f <- "outputs/tables/dropout2_girls_boys.csv"
+if (file.exists(f)) {
+  x <- read_csv(f, show_col_types = FALSE) %>% filter(grepl("Nepal", where)) %>%
+    mutate(col = paste0(sub(" Nepal", "", where), ifelse(outcome == "A", " (after gr. 9)", " (by gr. 8)")),
+           cell = sprintf("%+.0f%s (%.1f)", coef, ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", ""))), se),
+           Driver = c(married = "Married", poor40 = "Poorest 40%", rural = "Rural", dalit = "Dalit", minority = "Religious/linguistic minority")[driver])
+  rate <- x %>% distinct(col, pct_left) %>% mutate(Driver = "Share who left (%)", cell = sprintf("%.0f", pct_left)) %>% select(Driver, col, cell)
+  ord <- c("Girls (by gr. 8)", "Boys (by gr. 8)", "Girls (after gr. 9)", "Boys (after gr. 9)")
+  t <- bind_rows(x %>% select(Driver, col, cell), rate) %>% tidyr::pivot_wider(names_from = col, values_from = cell)
+  knitr::kable(t[, c("Driver", intersect(ord, names(t)))], align = "lrrrr", format = "simple")
+}
+```
+
+\scriptsize
+
+By gr. 8 = out of school with grade 8 or below; after gr. 9 = left after reaching grade 9. Percentage points (standard error). Survey-weighted linear probability models, youth 15--24, province fixed effects. \*p < 0.10, \*\*p < 0.05, \*\*\*p < 0.01. Marriage is linked to leaving school for boys too, but far fewer boys are married.
+

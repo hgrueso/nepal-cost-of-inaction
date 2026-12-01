@@ -1,0 +1,183 @@
+
+===== 0. Samples =====
+
+A. Reached grade 9, left before completing grade 12
+ province      n    n_left pct_left pct_married pct_poor40 pct_rural pct_dalit pct_minority
+ Koshi          343 107    29.2     27.9        28.8       29.3       8.4      1.5         
+ Madhesh        292 110    39.6     45.6        31.0       20.7      13.6      5.5         
+ Bagmati        582  84    14.4     17.8        21.6       10.5       9.3      0.1         
+ Gandaki        268  64    22.2     31.4        20.5       25.0      28.7      0.9         
+ Lumbini        388 118    25.8     31.8        34.0       36.4      11.1      3.6         
+ Karnali        342 108    30.6     42.3        41.3       41.8      16.5      0.0         
+ Sudurpashchim  388 113    27.9     37.0        50.7       29.3      15.3      0.0         
+ Nepal         2603 704    25.7     30.9        30.6       25.0      12.8      1.9         
+
+B. Out of school with grade 8 or below
+ province      n    n_left pct_left pct_married pct_poor40 pct_rural pct_dalit pct_minority
+ Koshi          498 106    21.2     34.8        36.9       33.7      11.4       5.5        
+ Madhesh        706 336    46.5     50.6        48.1       24.2      18.5      10.6        
+ Bagmati        740 106    12.3     24.0        27.1       14.0       9.3       0.2        
+ Gandaki        349  60    16.1     38.5        27.6       27.4      31.6       0.7        
+ Lumbini        616 166    23.7     37.7        44.1       41.5      14.4       6.8        
+ Karnali        494 110    22.2     49.0        50.3       45.8      24.5       0.0        
+ Sudurpashchim  563 107    18.5     40.0        59.3       32.4      21.1       0.0        
+ Nepal         3966 991    25.1     38.4        41.1       29.1      16.3       4.7        
+
+===== 1. Drivers by province, linear probability model | A. Reached grade 9, left before completing grade 12 =====
+Coefficients in percentage points (change in the probability of leaving school); * p<0.10, ** p<0.05, *** p<0.01. Blank = fewer than 25 girls on one side.
+ province      married  poor40   rural   dalit    minority n    n_left pct_left
+ Koshi         +50.3*** +14.3*** +6.5    +24.1*** <NA>      343 107    29.2    
+ Madhesh       +57.6*** -1.2     +7.1    +20.3*   <NA>      292 110    39.6    
+ Bagmati       +42.2*** +10.6*** -2.1    +5.4     <NA>      582  84    14.4    
+ Gandaki       +37.8*** +16.0**  +6.7    +9.6*    <NA>      268  64    22.2    
+ Lumbini       +44.8*** +15.9*** +5.5    +12.6**  <NA>      388 118    25.8    
+ Karnali       +46.7*** +8.0*    +0.7    +2.9     <NA>      342 108    30.6    
+ Sudurpashchim +40.4*** +7.8*    +8.6*   -2.0     <NA>      388 113    27.9    
+ Nepal         +46.2*** +8.7**   +5.1*** +9.6***  -1.2     2603 704    25.7    
+
+Standard errors (pp):
+ province      married poor40 rural dalit minority
+ Koshi         7.0     5.1    4.4   7.2   <NA>    
+ Madhesh       7.8     11.8   5.0   11.8  <NA>    
+ Bagmati       6.5     3.0    3.6   5.8   <NA>    
+ Gandaki       7.2     7.2    5.9   5.8   <NA>    
+ Lumbini       6.4     4.7    4.6   6.1   <NA>    
+ Karnali       7.4     4.1    4.5   6.0   <NA>    
+ Sudurpashchim 7.1     4.3    4.6   7.2   <NA>    
+ Nepal         2.7     3.4    1.9   3.4   5.1     
+
+Contribution = coefficient x share of girls exposed (pp of the province's rate associated with the driver):
+ province      married poor40 rural dalit minority
+ Koshi         +14.1   +4.1   +1.9  +2.0  <NA>    
+ Madhesh       +26.3   -0.4   +1.5  +2.8  <NA>    
+ Bagmati       +7.5    +2.3   -0.2  +0.5  <NA>    
+ Gandaki       +11.9   +3.3   +1.7  +2.8  <NA>    
+ Lumbini       +14.2   +5.4   +2.0  +1.4  <NA>    
+ Karnali       +19.8   +3.3   +0.3  +0.5  <NA>    
+ Sudurpashchim +14.9   +4.0   +2.5  -0.3  <NA>    
+ Nepal         +14.3   +2.7   +1.3  +1.2  -0.0    
+
+===== 1. Drivers by province, linear probability model | B. Out of school with grade 8 or below =====
+Coefficients in percentage points (change in the probability of leaving school); * p<0.10, ** p<0.05, *** p<0.01. Blank = fewer than 25 girls on one side.
+ province      married  poor40   rural   dalit    minority n    n_left pct_left
+ Koshi         +33.7*** +16.9*** +2.0    +15.1*** +43.3***  498 106    21.2    
+ Madhesh       +24.7*** +30.4*** +6.7    +14.1**  +26.0***  706 336    46.5    
+ Bagmati       +31.4*** +11.9*** +5.7    +2.0     <NA>      740 106    12.3    
+ Gandaki       +29.6*** +9.2*    -0.0    +6.9     <NA>      349  60    16.1    
+ Lumbini       +31.8*** +14.3*** +8.2**  +12.3**  +33.8***  616 166    23.7    
+ Karnali       +23.3*** +14.8*** +6.8*   +19.5*** <NA>      494 110    22.2    
+ Sudurpashchim +26.2*** +12.3*** +6.0*   +12.9*** <NA>      563 107    18.5    
+ Nepal         +29.0*** +17.6*** +6.3*** +11.1*** +30.6*** 3966 991    25.1    
+
+Standard errors (pp):
+ province      married poor40 rural dalit minority
+ Koshi         4.8     4.5    4.3   5.5   10.7    
+ Madhesh       6.0     6.1    4.4   5.9   7.0     
+ Bagmati       4.5     3.6    4.1   3.8   <NA>    
+ Gandaki       5.2     4.9    3.8   5.1   <NA>    
+ Lumbini       5.2     4.2    3.9   5.7   12.0    
+ Karnali       3.5     3.4    3.9   4.9   <NA>    
+ Sudurpashchim 5.2     2.8    3.1   4.5   <NA>    
+ Nepal         2.3     2.5    1.7   2.8   5.4     
+
+Contribution = coefficient x share of girls exposed (pp of the province's rate associated with the driver):
+ province      married poor40 rural dalit minority
+ Koshi         +11.7   +6.2   +0.7  +1.7  +2.4    
+ Madhesh       +12.5   +14.6  +1.6  +2.6  +2.8    
+ Bagmati       +7.5    +3.2   +0.8  +0.2  <NA>    
+ Gandaki       +11.4   +2.5   -0.0  +2.2  <NA>    
+ Lumbini       +12.0   +6.3   +3.4  +1.8  +2.3    
+ Karnali       +11.4   +7.5   +3.1  +4.8  <NA>    
+ Sudurpashchim +10.5   +7.3   +1.9  +2.7  <NA>    
+ Nepal         +11.1   +7.3   +1.8  +1.8  +1.4    
+
+===== 2. Do the drivers differ across provinces? (pooled model with province interactions) | A. Reached grade 9, left before completing grade 12 =====
+Small p-value = the association is not the same in all provinces.
+ outcome driver      F    p_value
+ A       Married     0.68 0.665  
+ A       Poorest 40% 0.70 0.648  
+ A       Rural       0.73 0.625  
+
+===== 2. Do the drivers differ across provinces? (pooled model with province interactions) | B. Out of school with grade 8 or below =====
+Small p-value = the association is not the same in all provinces.
+ outcome driver      F    p_value
+ B       Married     0.22 0.970  
+ B       Poorest 40% 1.56 0.155  
+ B       Rural       0.49 0.816  
+
+===== 3. Causal forest cross-check | outcome A (left after reaching grade 9) =====
+Effect on the probability of leaving school, percentage points (standard error).
+ driver      province      n    forest       lpm        
+ Poorest 40% Koshi          343 +14.2 (5.5)  +14.3 (5.1)
+ Poorest 40% Madhesh        292 -5.0 (16.7)  -1.2 (11.8)
+ Poorest 40% Bagmati        582 +7.0 (3.4)   +10.6 (3.0)
+ Poorest 40% Gandaki        268 +10.2 (5.9)  +16.0 (7.2)
+ Poorest 40% Lumbini        388 +15.1 (5.2)  +15.9 (4.7)
+ Poorest 40% Karnali        342 +8.4 (5.0)   +8.0 (4.1) 
+ Poorest 40% Sudurpashchim  388 +8.4 (4.9)   +7.8 (4.3) 
+ Poorest 40% Nepal         2603 +8.3 (3.4)   +8.7 (3.4) 
+ Married     Koshi          343 +45.3 (9.0)  +50.3 (7.0)
+ Married     Madhesh        292 +43.2 (12.7) +57.6 (7.8)
+ Married     Bagmati        582 +47.7 (8.7)  +42.2 (6.5)
+ Married     Gandaki        268 +34.9 (12.2) +37.8 (7.2)
+ Married     Lumbini        388 +44.9 (11.3) +44.8 (6.4)
+ Married     Karnali        342 +50.7 (9.4)  +46.7 (7.4)
+ Married     Sudurpashchim  388 +33.0 (8.9)  +40.4 (7.1)
+ Married     Nepal         2603 +43.8 (4.2)  +46.2 (2.7)
+Rank correlation between forest and LPM across provinces, Poorest 40%: 0.75
+Rank correlation between forest and LPM across provinces, Married: 0.43
+Warning messages:
+1: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.021 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+2: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.022 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+3: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.021 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+4: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.023 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+5: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.023 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+6: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.026 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+7: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.029 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+8: In grf::average_treatment_effect(cf, subset = sub) :
+  Estimated treatment propensities go as low as 0.021 which means that treatment effects for some controls may not be well identified. In this case, using `target.sample=treated` may be helpful.
+
+===== 4. Reported main reason for leaving school, by province (q07_08) =====
+
+Left after reaching grade 9 (% of girls with a stated reason; n = girls)
+ province      n    Marriage Help at home Poor academic progress Too expensive Parents did not want Started working School too far or not available Other
+ Koshi          159 38       11           19                     9             1                    4               4                               15   
+ Madhesh        148 59       15           5                      5             6                    1               3                               6    
+ Bagmati        203 24       15           11                     8             1                    18              2                               20   
+ Gandaki        113 57       10           8                      1             2                    4               3                               15   
+ Lumbini        181 33       21           22                     6             4                    3               2                               8    
+ Karnali        143 62       16           11                     2             1                    2               3                               3    
+ Sudurpashchim  158 52       14           10                     10            3                    1               4                               5    
+ Nepal         1105 42       15           13                     7             3                    6               3                               11   
+
+All girls 15-24 who left school (% of girls with a stated reason; n = girls)
+ province      n    Marriage Help at home Poor academic progress Too expensive Parents did not want Started working School too far or not available Other
+ Koshi          239 37       15           20                     7             2                    3               3                               13   
+ Madhesh        346 37       21           21                     6             5                    0               3                               7    
+ Bagmati        296 24       19           13                     7             2                    15              3                               17   
+ Gandaki        170 52       16           13                     1             2                    3               2                               12   
+ Lumbini        334 31       23           24                     4             9                    2               1                               6    
+ Karnali        239 58       18           14                     2             2                    2               3                               3    
+ Sudurpashchim  250 49       16           14                     10            3                    0               4                               4    
+ Nepal         1874 37       19           18                     6             4                    4               3                               9    
+
+===== 5. Figures =====
+  saved dropout_drivers_A_coef 
+  saved dropout_drivers_A_contribution 
+  saved dropout_drivers_B_coef 
+  saved dropout_drivers_B_contribution 
+  saved dropout_forest_vs_lpm 
+  saved dropout_reasons_by_province 
+
+===== 6. Province maps =====
+  saved dropout_map_A 
+  saved dropout_map_B 
+
+Done.
